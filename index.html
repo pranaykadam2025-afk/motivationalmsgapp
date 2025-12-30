@@ -1,0 +1,99 @@
+<html>
+<head>
+<title> Motivational Msg App by </title> 
+<style>
+*{
+    box-sizing: border-box;
+    font-family: Calibri, Arial, sans-serif;
+    text-align: center;
+}
+
+/* Page background */
+body{
+    margin: 0;
+    height: auto;
+    background-color: #f5f3ff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Heading */
+h1{
+    font-size: 44px;
+    color: #4c1d95;
+    margin-bottom: 25px;
+}
+
+/* Main Box */
+.fc{
+    background-color: #ffffff;
+    width: 60%;
+    max-width: 520px;
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid #752aff;
+}
+
+/* Button */
+input[type=submit]{
+    padding: 12px 36px;
+    font-size: 24px;
+    border-radius: 8px;
+    border: 1px solid #7c3aed;
+    background-color: #ffffff;
+    color: #7c3aed;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type=submit]:hover{
+    background-color: #7c3aed;
+    color: #ffffff;
+}
+
+/* Message Box */
+#msg{
+    margin-top: 30px;
+    width: 70%;
+    max-width: 600px;
+    padding: 22px;
+    font-size: 26px;
+    color: #2e1065;
+    background-color: #ffffff;
+    border: 2px solid #7c3aed; /* attractive purple */
+    border-radius: 8px;
+}
+</style>
+
+</head> 
+<body> 
+<br/> 
+<h1>🌟 Motivational Message App</h1>
+<br/>
+<div class="fc">
+<form onsubmit="show()">
+<input type="submit" value="Show Message"/>
+</form> 
+</div> 
+<h2 id="msg"></h2> 
+<br/> 
+<script> 
+	function show() 
+	{ 
+		event.preventDefault(); 
+		let msg = document.getElementById("msg"); 
+		let url = "https://quotes-api-self.vercel.app/quote"; 
+		fetch(url) 
+		.then(res => res.json()) 
+		.then(data => { 
+	msg.innerHTML = data.quote + "<br/><br/>" + data.author; 
+		}) 
+		.catch(err => {
+			msg.innerHTML = "issue" + err; 
+		}); 
+	} 
+</script> 
+</body> 
+</html>
